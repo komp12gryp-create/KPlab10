@@ -10,27 +10,17 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
-/**
- * Головний клас JavaFX-застосунку.
- *
- * Виконує ініціалізацію компонентів архітектури:
- *   DAO → Service → Controller
- * та створює Stage і Scene.
- */
 public class ContactApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Ініціалізація багаторівневої архітектури
-        ContactDao dao = new InMemoryContactDao();          // DAO (in-memory)
-        ContactService service = new ContactService(dao);   // Service (бізнес-логіка)
-        ContactController controller = new ContactController(service); // Controller (GUI)
+        ContactDao dao = new InMemoryContactDao();
+        ContactService service = new ContactService(dao);
+        ContactController controller = new ContactController(service);
 
-        // Побудова інтерфейсу
         BorderPane root = controller.createView();
         Scene scene = new Scene(root, 900, 600);
 
-        // Налаштування Stage
         primaryStage.setTitle("Менеджер контактів — ЛР10");
         primaryStage.setScene(scene);
         primaryStage.setMinWidth(750);

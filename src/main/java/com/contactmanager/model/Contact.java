@@ -1,10 +1,5 @@
 package com.contactmanager.model;
 
-/**
- * Модель даних — сутність "Контакт".
- * Містить лише поля, конструктори та методи доступу (get/set).
- * Не містить бізнес-логіки або логіки інтерфейсу.
- */
 public class Contact {
 
     private int id;
@@ -21,8 +16,6 @@ public class Contact {
         this.phone = phone;
         this.email = email;
     }
-
-    // --- Геттери та сеттери ---
 
     public int getId() {
         return id;

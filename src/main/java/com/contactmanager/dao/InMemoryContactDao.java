@@ -6,13 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Реалізація DAO для зберігання контактів у оперативній пам'яті (in-memory).
- *
- * Використовує ArrayList як сховище даних.
- * У ЛР11 ця реалізація буде замінена на JdbcContactDao,
- * що працює з MySQL через JDBC.
- */
 public class InMemoryContactDao implements ContactDao {
 
     private final List<Contact> contacts = new ArrayList<>();
